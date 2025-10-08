@@ -1,0 +1,168 @@
+import React, { useEffect, useState } from "react"; import { motion } from "framer-motion"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Mail, PlayCircle, ShoppingBag, Facebook, Twitter, Instagram, X } from "lucide-react";
+
+export default function BookLaunchPage() { const calculateTimeLeft = () => { const launchDate = new Date("2025-10-30T00:00:00").getTime(); const now = new Date().getTime(); const difference = launchDate - now;
+
+let timeLeft = {};
+if (difference > 0) {
+  timeLeft = {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / 1000 / 60) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+}
+return timeLeft;
+
+};
+
+const [timeLeft, setTimeLeft] = useState(calculateTimeLeft()); const [loading, setLoading] = useState(true); const [showTrailer, setShowTrailer] = useState(false); const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+const testimonials = [ { text: "Every couple needs these books. They’re not just inspiring—they’re transformational.", author: "Pastor Chike E." }, { text: "These books revived our marriage and gave us new perspective.", author: "Mrs. Ada N." }, { text: "Practical, biblical, and filled with grace. A must-read!", author: "Rev. Samuel I." }, { text: "It’s like reading God’s heart for marriage in a modern voice.", author: "Faith & Henry O." }, ];
+
+useEffect(() => { const timer = setInterval(() => { setTimeLeft(calculateTimeLeft()); }, 1000); return () => clearInterval(timer); }, []);
+
+useEffect(() => { const loaderTimeout = setTimeout(() => setLoading(false), 1500); return () => clearTimeout(loaderTimeout); }, []);
+
+useEffect(() => { const carousel = setInterval(() => { setCurrentTestimonial((prev) => (prev + 1) % testimonials.length); }, 5000); return () => clearInterval(carousel); }, [testimonials.length]);
+
+const handleSmoothScroll = (e, targetId) => { e.preventDefault(); document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" }); };
+
+if (loading) { return ( <div className="h-screen flex flex-col items-center justify-center bg-orange-50 text-orange-700 text-2xl font-semibold"> <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }} className="w-12 h-12 border-4 border-orange-600 border-t-transparent rounded-full mb-4" /> Loading your experience... </div> ); }
+
+return ( <div className="min-h-screen bg-gradient-to-b from-amber-50 to-orange-100 text-gray-800"> {/* Navbar */} <nav className="fixed top-0 w-full bg-orange-700 text-white py-3 z-50 shadow-md"> <ul className="flex justify-center gap-6 text-sm md:text-base"> <li><a href="#about" onClick={(e) => handleSmoothScroll(e, 'about')}>About</a></li> <li><a href="#author" onClick={(e) => handleSmoothScroll(e, 'author')}>Author</a></li> <li><a href="#testimonials" onClick={(e) => handleSmoothScroll(e, 'testimonials')}>Testimonials</a></li> <li><a href="#contact" onClick={(e) => handleSmoothScroll(e, 'contact')}>Contact</a></li> </ul> </nav>
+
+{/* Hero Section */}
+  <section className="text-center py-28 px-6 bg-[url('/hero-bg.jpg')] bg-cover bg-center bg-blend-overlay bg-amber-100/70">
+    <motion.h1 initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-bold mb-4">
+      Rediscover Love, Honor, and Purpose in Marriage — God’s Way
+    </motion.h1>
+    <p className="text-lg md:text-xl max-w-2xl mx-auto mb-8">
+      From bestselling inspirational author <strong>Daniel Nnabugwu</strong> comes two timeless guides — <em>Your Wife Matters</em> and <em>Your Husband Matters</em>.
+    </p>
+    <div className="flex justify-center gap-4">
+      <Button className="bg-orange-600 text-white px-6 py-3 rounded-2xl text-lg shadow-md hover:bg-orange-700">
+        <ShoppingBag className="mr-2" /> Get Both Books
+      </Button>
+      <Button variant="outline" className="border-orange-600 text-orange-700 px-6 py-3 rounded-2xl text-lg" onClick={() => setShowTrailer(true)}>
+        <PlayCircle className="mr-2" /> Watch Trailer
+      </Button>
+    </div>
+  </section>
+
+  {/* Trailer Modal */}
+  {showTrailer && (
+    <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+      <div className="relative w-full max-w-3xl aspect-video bg-black rounded-2xl overflow-hidden">
+        <iframe
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+          title="Book Trailer"
+          allowFullScreen
+          className="w-full h-full"
+        ></iframe>
+        <button
+          onClick={() => setShowTrailer(false)}
+          className="absolute top-2 right-2 bg-white/80 hover:bg-white text-orange-700 p-2 rounded-full"
+        >
+          <X />
+        </button>
+      </div>
+    </div>
+  )}
+
+  {/* About Section */}
+  <section id="about" className="py-16 px-6 md:px-20 grid md:grid-cols-2 gap-10">
+    <Card className="bg-white shadow-lg rounded-2xl">
+      <CardContent className="p-8">
+        <h2 className="text-2xl font-bold mb-4 text-orange-700">Your Wife Matters</h2>
+        <p className="text-gray-700 mb-4 italic">“How to Honour, Love, and Cherish the Woman Beside You.”</p>
+        <p>Discover biblical principles, real marriage stories, and practical steps for building a marriage that reflects God’s heart.</p>
+        <Button className="mt-4 bg-orange-600 text-white">Read Sample Chapter</Button>
+      </CardContent>
+    </Card>
+
+    <Card className="bg-white shadow-lg rounded-2xl">
+      <CardContent className="p-8">
+        <h2 className="text-2xl font-bold mb-4 text-orange-700">Your Husband Matters</h2>
+        <p className="text-gray-700 mb-4 italic">“How to Respect, Support, and Uplift the Man You Married.”</p>
+        <p>Learn how to strengthen your husband’s spirit, nurture love, and walk in unity as a couple.</p>
+        <Button className="mt-4 bg-orange-600 text-white">Read Sample Chapter</Button>
+      </CardContent>
+    </Card>
+  </section>
+
+  {/* Author Section */}
+  <section id="author" className="py-20 bg-amber-100 text-center px-6">
+    <h2 className="text-3xl font-bold text-orange-700 mb-4">About the Author</h2>
+    <p className="max-w-3xl mx-auto text-lg">Daniel Nnabugwu is a Christian writer and inspirational speaker passionate about helping couples build marriages that honor God and bless generations.</p>
+    <blockquote className="italic mt-6 text-orange-800">“A strong marriage doesn’t happen by accident; it grows with honor, forgiveness, and love rooted in God.”</blockquote>
+  </section>
+
+  {/* Animated Testimonial Carousel */}
+  <section id="testimonials" className="py-20 bg-orange-50 px-6 text-center relative overflow-hidden">
+    <h2 className="text-3xl font-bold text-orange-700 mb-10">What Readers Are Saying</h2>
+    <motion.div
+      key={currentTestimonial}
+      initial={{ opacity: 0, x: 50 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -50 }}
+      transition={{ duration: 0.6 }}
+      className="max-w-3xl mx-auto bg-white shadow-lg rounded-2xl p-8"
+    >
+      <p className="italic text-gray-700 mb-4">“{testimonials[currentTestimonial].text}”</p>
+      <p className="font-semibold text-orange-800">— {testimonials[currentTestimonial].author}</p>
+    </motion.div>
+  </section>
+
+  {/* Social Share */}
+  <section className="py-16 text-center bg-amber-100">
+    <h2 className="text-3xl font-bold text-orange-700 mb-6">Spread the Word</h2>
+    <div className="flex justify-center gap-6">
+      <Button variant="outline" className="border-orange-600 text-orange-700 hover:bg-orange-50" onClick={() => window.open('https://facebook.com/sharer/sharer.php?u=https://danielnnabugwu.com', '_blank')}>
+        <Facebook className="mr-2" /> Facebook
+      </Button>
+      <Button variant="outline" className="border-orange-600 text-orange-700 hover:bg-orange-50" onClick={() => window.open('https://twitter.com/intent/tweet?text=Discover%20these%20amazing%20books!%20https://danielnnabugwu.com', '_blank')}>
+        <Twitter className="mr-2" /> Twitter
+      </Button>
+      <Button variant="outline" className="border-orange-600 text-orange-700 hover:bg-orange-50" onClick={() => window.open('https://instagram.com', '_blank')}>
+        <Instagram className="mr-2" /> Instagram
+      </Button>
+    </div>
+  </section>
+
+  {/* Contact/Email Signup */}
+  <section id="contact" className="py-20 text-center px-6">
+    <h2 className="text-3xl font-bold text-orange-700 mb-6">Join Daniel’s Marriage Wisdom Circle</h2>
+    <p className="text-gray-700 mb-6 max-w-2xl mx-auto">Get devotionals, relationship tips, and launch updates in your inbox.</p>
+    <form action="https://formspree.io/f/xldeyzrp" method="POST" className="flex flex-col md:flex-row justify-center gap-4 max-w-lg mx-auto">
+      <input type="text" name="name" placeholder="Your Name" className="p-3 rounded-xl border w-full md:w-1/2 focus:ring-2 focus:ring-orange-400" required />
+      <input type="email" name="email" placeholder="Your Email" className="p-3 rounded-xl border w-full md:w-1/2 focus:ring-2 focus:ring-orange-400" required />
+      <Button type="submit" className="bg-orange-600 text-white px-6 py-3 rounded-2xl">
+        <Mail className="mr-2" /> Join Now
+      </Button>
+    </form>
+  </section>
+
+  {/* Countdown */}
+  <section className="py-16 bg-orange-600 text-center text-white">
+    <h2 className="text-3xl font-bold mb-4">⏰ Countdown to Launch</h2>
+    {timeLeft.days !== undefined ? (
+      <div className="flex justify-center gap-6 text-lg md:text-2xl font-semibold">
+        <div><span className="block text-4xl">{timeLeft.days}</span>Days</div>
+        <div><span className="block text-4xl">{timeLeft.hours}</span>Hours</div>
+        <div><span className="block text-4xl">{timeLeft.minutes}</span>Minutes</div>
+        <div><span className="block text-4xl">{timeLeft.seconds}</span>Seconds</div>
+      </div>
+    ) : (
+      <p className="text-lg">🎉 The Books Are Now Available! 🎉</p>
+    )}
+  </section>
+
+  {/* Footer */}
+  <footer className="py-10 text-center bg-orange-800 text-amber-50 text-sm">
+    <p>© 2025 Daniel Nnabugwu | Your Wife Matters & Your Husband Matters</p>
+    <p className="mt-2">Contact: danielnnabugwu@gmail.com | www.danielnnabugwu.com</p>
+  </footer>
+</div>
+
+); }
+
